@@ -1,0 +1,310 @@
+<h2 class="sr-only">Rajas Quest — an interactive Bhagavad Gita game for kids teaching about passion, desire, and inner freedom</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#rg{background:#FDF0CB;border:3px solid #C8912A;border-radius:20px;overflow:hidden;font-family:Georgia,'Times New Roman',serif;color:#4A2800}
+.rg-bar{background:#7B1A0E;color:#F9E5B3;text-align:center;padding:10px 20px;font-size:12px;letter-spacing:2px;font-family:Georgia,serif}
+.rg-screen{display:none;flex-direction:column;align-items:center;padding:24px 20px 28px;min-height:500px;justify-content:center}
+.rg-screen.on{display:flex}
+.rg-title{font-size:30px;color:#5C1E0A;text-align:center;margin-bottom:6px}
+.rg-sub{font-size:15px;color:#8B5E3C;text-align:center;max-width:380px;line-height:1.6;margin-bottom:16px}
+.skt{background:#FFF8E8;border:1.5px solid #D4A044;border-radius:14px;padding:16px 22px;max-width:480px;width:100%;text-align:center;font-size:16px;color:#5C1E0A;line-height:2;margin:12px 0}
+.skt small{font-size:13px;color:#8B5E3C;display:block;margin-top:6px;line-height:1.6}
+.btn{background:#8B1A10;color:#FFF8E8;border:none;padding:13px 30px;border-radius:10px;font-size:15px;font-family:Georgia,serif;cursor:pointer;margin-top:16px;transition:background .2s,transform .1s}
+.btn:hover{background:#A52318}.btn:active{transform:scale(.97)}
+.btn.gold{background:#C8912A}.btn.gold:hover{background:#D9A53A}
+.choice{background:#FFF8E8;border:2px solid #C8912A;color:#4A2800;padding:14px 18px;border-radius:12px;font-size:14px;font-family:Georgia,serif;cursor:pointer;text-align:left;width:100%;max-width:480px;margin:7px 0;line-height:1.6;transition:all .2s}
+.choice:hover{background:#FFF0CC;border-color:#A67820}
+.choice.ok{background:#D4F0DC;border-color:#2D7A4F;color:#1A4A30}
+.choice.bad{background:#F5D8D8;border-color:#8B1A10;color:#5C1010}
+.choice:disabled{cursor:default}
+.lcard{background:#FFF8E8;border:2px solid #D4A044;border-radius:16px;padding:24px;max-width:460px;width:100%;text-align:center}
+.lcard h3{font-size:19px;color:#5C1E0A;margin-bottom:10px}
+.lcard p{font-size:14px;color:#6B4020;line-height:1.75}
+.icon{font-size:52px;display:block;margin-bottom:14px}
+.fb{background:#FFF8E8;border:2px solid #C8912A;border-radius:14px;padding:18px 20px;max-width:460px;width:100%;text-align:center;margin-top:16px}
+.fb h4{font-size:18px;margin-bottom:8px}
+.fb p{font-size:13px;color:#6B4020;line-height:1.6}
+.fb.ok h4{color:#1A6B3A}.fb.bad h4{color:#8B1A10}
+.rstory{background:#FFF8E8;border-left:4px solid #C8912A;padding:13px 16px;border-radius:0 12px 12px 0;max-width:480px;width:100%;font-size:14px;color:#4A2800;line-height:1.7;margin:10px 0 18px}
+.rdot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #C8912A;background:#FDF0CB;margin:0 3px;transition:background .3s}
+.rdot.ok{background:#2D7A4F;border-color:#2D7A4F}.rdot.bad{background:#8B1A10;border-color:#8B1A10}
+.sdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px;background:#C8912A;transition:background .3s}
+.sdot.dim{background:#D4A04450}
+.rlabel{font-size:12px;color:#8B5E3C;letter-spacing:1.5px;margin-bottom:8px;text-align:center}
+.stars{font-size:30px;color:#C8912A;margin:10px 0;letter-spacing:4px}
+#soul-svg .chains{transition:opacity .4s}.rays{transition:opacity .4s}
+#soul-svg.bound .chains{opacity:1}
+#soul-svg.bound .rays{opacity:.08}
+#soul-svg.free .chains{opacity:0}
+#soul-svg.free .rays{opacity:1}
+.dline{width:240px;height:1px;background:#D4A044;margin:14px auto;position:relative}
+.dline::before{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FDF0CB;padding:0 8px;color:#C8912A;font-size:13px}
+.quiz-q{font-size:16px;color:#4A2800;text-align:center;max-width:440px;line-height:1.7;margin:14px 0;font-weight:bold}
+</style>
+
+<div id="rg">
+<div class="rg-bar">✦ GITOPADESH — BHAGAVAD GITA FOR YOUNG MINDS — CHAPTER 14, VERSE 7 ✦</div>
+
+<!-- WELCOME -->
+<div id="s-welcome" class="rg-screen on">
+  <div style="font-size:44px;margin-bottom:4px">🪔</div>
+  <h1 class="rg-title">Rajas Quest</h1>
+  <p class="rg-sub">Help young souls understand<br>passion, desire & inner freedom!</p>
+  <div class="dline"></div>
+  <div class="skt">
+    रजो रागात्मकं विद्धि<br>तृष्णासङ्गसमुद्भवम् ।
+    <small>Rajas guṇā is of the nature of passion,<br>born from thirst and attachment.</small>
+  </div>
+  <p style="font-size:13px;color:#8B5E3C;text-align:center;max-width:340px;margin-top:12px;line-height:1.6">
+    Play through 4 real-life situations &amp; a quick quiz to discover<br>how Rajas binds the soul — and how to be free!
+  </p>
+  <button class="btn" onclick="go('learn');learnGo(0)">Begin the Journey ›</button>
+</div>
+
+<!-- LEARN -->
+<div id="s-learn" class="rg-screen">
+  <p class="rlabel" id="lstep">LESSON 1 OF 3</p>
+  <div class="lcard" id="lcard"></div>
+  <div style="display:flex;gap:12px;margin-top:18px">
+    <button class="btn gold" id="lprev" onclick="learnGo(lslide-1)" style="padding:10px 20px;display:none">‹ Back</button>
+    <button class="btn" id="lnext" onclick="learnGo(lslide+1)">Next ›</button>
+  </div>
+  <div style="margin-top:14px">
+    <span class="sdot" id="ld0"></span><span class="sdot dim" id="ld1"></span><span class="sdot dim" id="ld2"></span>
+  </div>
+</div>
+
+<!-- PLAY -->
+<div id="s-play" class="rg-screen">
+  <p class="rlabel" id="rlabel">ROUND 1 OF 4</p>
+  <div style="margin-bottom:10px">
+    <span class="rdot" id="rd0"></span><span class="rdot" id="rd1"></span>
+    <span class="rdot" id="rd2"></span><span class="rdot" id="rd3"></span>
+  </div>
+
+  <svg id="soul-svg" class="free" width="148" height="148" viewBox="0 0 160 160" style="flex-shrink:0">
+    <g class="rays">
+      <line x1="80" y1="28" x2="80" y2="12" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="114" y1="46" x2="126" y2="34" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="132" y1="80" x2="148" y2="80" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="114" y1="114" x2="126" y2="126" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="80" y1="132" x2="80" y2="148" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="46" y1="114" x2="34" y2="126" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="28" y1="80" x2="12" y2="80" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="46" y1="46" x2="34" y2="34" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <circle cx="80" cy="80" r="42" fill="#F9D84A" stroke="#C8912A" stroke-width="3"/>
+    <circle cx="80" cy="80" r="34" fill="#FFE97A" opacity=".5"/>
+    <circle cx="67" cy="74" r="4.5" fill="#5C2E00"/>
+    <circle cx="93" cy="74" r="4.5" fill="#5C2E00"/>
+    <path id="sface" d="M67 93 Q80 106 93 93" stroke="#5C2E00" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="chains">
+      <line x1="38" y1="80" x2="12" y2="80" stroke="#777" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="25" cy="80" r="7" fill="none" stroke="#777" stroke-width="3.5"/>
+      <line x1="122" y1="80" x2="148" y2="80" stroke="#777" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="135" cy="80" r="7" fill="none" stroke="#777" stroke-width="3.5"/>
+      <line x1="80" y1="122" x2="80" y2="148" stroke="#777" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="80" cy="135" r="7" fill="none" stroke="#777" stroke-width="3.5"/>
+    </g>
+  </svg>
+
+  <p class="rstory" id="pstory"></p>
+  <p style="font-size:13px;color:#8B5E3C;margin-bottom:10px;font-style:italic">What is the wiser choice?</p>
+  <div id="pchoices">
+    <button class="choice" id="ca" onclick="pick(0)"></button>
+    <button class="choice" id="cb" onclick="pick(1)"></button>
+  </div>
+  <div class="fb" id="pfb" style="display:none">
+    <h4 id="pfbt"></h4><p id="pfbp" style="margin:8px 0"></p>
+    <button class="btn" id="pfbgo" style="margin-top:12px"></button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="s-quiz" class="rg-screen">
+  <p class="rlabel" id="qlabel">QUESTION 1 OF 3</p>
+  <h2 style="font-size:22px;color:#5C1E0A;margin-bottom:4px">Quick Quiz!</h2>
+  <svg width="80" height="80" viewBox="0 0 160 160" style="margin:8px 0">
+    <circle cx="80" cy="80" r="42" fill="#F9D84A" stroke="#C8912A" stroke-width="3"/>
+    <circle cx="67" cy="74" r="4.5" fill="#5C2E00"/><circle cx="93" cy="74" r="4.5" fill="#5C2E00"/>
+    <path d="M67 93 Q80 106 93 93" stroke="#5C2E00" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <p class="quiz-q" id="qq"></p>
+  <div id="qchoices">
+    <button class="choice" id="qc0" onclick="qpick(0)"></button>
+    <button class="choice" id="qc1" onclick="qpick(1)"></button>
+    <button class="choice" id="qc2" onclick="qpick(2)"></button>
+  </div>
+  <div class="fb" id="qfb" style="display:none">
+    <h4 id="qfbt"></h4><p id="qfbp" style="margin:8px 0"></p>
+    <button class="btn" style="margin-top:12px" onclick="qnext()">Continue ›</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="s-result" class="rg-screen">
+  <div style="font-size:42px" id="rtop">🌟</div>
+  <h1 class="rg-title" id="rtitle">Wise Soul!</h1>
+  <svg width="140" height="140" viewBox="0 0 160 160" style="margin:10px 0">
+    <g id="rrays">
+      <line x1="80" y1="28" x2="80" y2="12" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="114" y1="46" x2="126" y2="34" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="132" y1="80" x2="148" y2="80" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="46" y1="46" x2="34" y2="34" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="28" y1="80" x2="12" y2="80" stroke="#F9D84A" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <circle cx="80" cy="80" r="42" fill="#F9D84A" stroke="#C8912A" stroke-width="3"/>
+    <circle cx="80" cy="80" r="34" fill="#FFE97A" opacity=".5"/>
+    <circle cx="67" cy="74" r="4.5" fill="#5C2E00"/><circle cx="93" cy="74" r="4.5" fill="#5C2E00"/>
+    <path id="rface" d="M67 93 Q80 106 93 93" stroke="#5C2E00" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="stars" id="rstars"></div>
+  <p id="rscore" style="font-size:17px;color:#5C1E0A;margin-bottom:8px"></p>
+  <p id="rmsg" style="font-size:14px;color:#6B4020;text-align:center;max-width:400px;line-height:1.7;margin-bottom:16px"></p>
+  <div class="skt" style="font-size:13px;max-width:400px">"Your duty is to perform the action. Do not claim its fruits." — Bhagavad Gita 2.47</div>
+  <button class="btn" onclick="restart()" style="margin-top:18px">Play Again ✦</button>
+</div>
+</div>
+
+<script>
+const LD=[
+  {step:'LESSON 1 OF 3',icon:'🌗',h:'The Three Gunas',p:'The Bhagavad Gita teaches that everything — including our feelings — is shaped by three qualities called <b>Gunas</b>. There is <b>Tamas</b> (darkness &amp; laziness), <b>Rajas</b> (passion &amp; desire), and <b>Sattva</b> (purity &amp; wisdom). All three live inside us!'},
+  {step:'LESSON 2 OF 3',icon:'🔥',h:'What is Rajas?',p:'Rajas is the quality of <b>passion and restless desire</b>. It is born from two things: <b>Thirst</b> (tṛṣṇā) — always wanting more — and <b>Attachment</b> (saṅga) — clinging to people, things, or outcomes. With Rajas in charge, we can never feel truly satisfied!'},
+  {step:'LESSON 3 OF 3',icon:'⛓️',h:'How Rajas Binds the Soul',p:'Lord Krishna tells Arjuna: Rajas <b>binds the soul</b> (dehinam) through attachment to actions and their rewards (karma-saṅga). When we act only for prizes or praise, we become like a soul in chains. But acting with love — and letting go of results — sets us <b>FREE</b>!'}
+];
+
+const SC=[
+  {title:'The Trophy',story:'🏆 Riya won first place in the art competition! But now she cannot sleep, thinking she MUST win every competition forever. She starts skipping meals and ignoring friends just to practice all day and night.',
+   c:[{t:'🌸 "I love making art! I\'ll do my best, enjoy drawing for its own sake, and keep spending time with friends — win or lose!"',ok:true},{t:'🔴 "I MUST win EVERY competition! Nothing else matters until I have more trophies!"',ok:false}],
+   fb:{ok:{t:'🌟 Soul Freed!',p:'Enjoying art for its own joy — not just for trophies — keeps you free! This is detached action: giving full effort, then letting the result go peacefully.'},bad:{t:'⛓️ Chains Appear!',p:'Demanding to always win is pure Rajas! This thirst for rewards binds the soul, stealing away peace and pushing away friends.'}}},
+  {title:'The New Gadget',story:'🎮 Dev\'s friend got a brand-new gaming tablet. Now Dev cannot focus on school, eats without tasting his food, and bothers his parents every hour begging for one.',
+   c:[{t:'🔴 "I NEED that tablet RIGHT NOW! I will be miserable until I get it. I\'ll keep demanding!"',ok:false},{t:'🌸 "It looks cool! I\'ll try it at my friend\'s house and patiently save money — I can still enjoy what I have."',ok:true}],
+   fb:{ok:{t:'🌟 Soul Freed!',p:'Great wisdom! Admiring something without being consumed by it is a sign of inner freedom. Patience and contentment are the soul\'s true treasures.'},bad:{t:'⛓️ Chains Appear!',p:'This burning thirst is exactly what the sloka describes — Rajas born from craving (tṛṣṇā)! It robs us of the peace we already have.'}}},
+  {title:'The Kind Helper',story:'📚 Priya spent hours helping her younger brother learn to read. But now she keeps reminding him: "You owe me! I helped you, so do whatever I say!" She has become bossy and resentful.',
+   c:[{t:'🌸 "I helped because I love my brother. His happiness is enough for me — I do not need anything in return!"',ok:true},{t:'🔴 "I helped him so he OWES me now! Every good deed must be paid back!"',ok:false}],
+   fb:{ok:{t:'🌟 Soul Freed!',p:'Helping without expecting rewards is one of the Gita\'s greatest teachings — Nishkama Karma (selfless action). The soul acts out of love, free from chains!'},bad:{t:'⛓️ Chains Appear!',p:'Doing good things to collect "debts" from others is karma-saṅga — attachment to the fruit of actions. Kindness turns into a heavy chain!'}}},
+  {title:'Test Day',story:'✏️ Aryan studied very hard for a big exam. But he is so obsessed with a perfect score that he cannot sleep, and after the test he is angry for days over one small mistake.',
+   c:[{t:'🔴 "A perfect score is ALL that matters! If I\'m not 100%, I am a failure and will be upset for weeks!"',ok:false},{t:'🌸 "I prepared my very best — that is what I can control. Whatever the result, I will learn from it and move on with a smile!"',ok:true}],
+   fb:{ok:{t:'🌟 Soul Freed!',p:'Giving your best AND accepting the result peacefully — this is exactly what Lord Krishna teaches in Gita 2.47! Action is yours; the fruit belongs to the universe.'},bad:{t:'⛓️ Chains Appear!',p:'Clinging to the perfect result means every tiny setback feels like a disaster. This is how Rajas steals our joy and disturbs our mind!'}}}
+];
+
+const QZ=[
+  {q:'According to the sloka, Rajas guṇā is born from what two things?',c:['Courage and practice','Thirst (tṛṣṇā) and Attachment (saṅga)','Laziness and sleep'],ok:1,exp:'"tṛṣṇā-saṅga-samudbhavam" — Rajas arises from thirst (craving) and attachment. These two together create the restless energy that binds the soul.'},
+  {q:'What does Rajas guṇā do to the embodied soul (dehinam)?',c:['Sets it free through meditation','Binds it through attachment to actions and their fruits','Fills it with peace and wisdom'],ok:1,exp:'"karma-saṅgena dehinam" — Rajas binds the soul through clinging to actions and their results. Acting for rewards traps us; acting with love frees us!'},
+  {q:'Who was Lord Krishna speaking these words to in the Bhagavad Gita?',c:['Duryodhana, the Kaurava prince','Bhishma, the great warrior','Arjuna (called Kaunteya — son of Kunti)'],ok:2,exp:'"Kaunteya" means son of Kunti — one of Arjuna\'s names. Lord Krishna spoke the Gita to Arjuna on the battlefield of Kurukshetra to guide him toward wisdom.'}
+];
+
+let lslide=0,pround=0,qround=0,pscore=0,qscore=0,pactive=false,qactive=false,displayOk=[],displayFlipper=[];
+
+function go(id){
+  document.querySelectorAll('.rg-screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+}
+
+function learnGo(i){
+  lslide=i;const d=LD[i];
+  document.getElementById('lstep').textContent=d.step;
+  document.getElementById('lcard').innerHTML=`<span class="icon">${d.icon}</span><h3>${d.h}</h3><div class="dline" style="margin:10px auto;max-width:180px"></div><p>${d.p}</p>`;
+  const lp=document.getElementById('lprev'),ln=document.getElementById('lnext');
+  lp.style.display=i===0?'none':'inline-block';
+  if(i===LD.length-1){ln.textContent="I'm Ready! ›";ln.onclick=()=>{go('play');pload(0)}}
+  else{ln.textContent='Next ›';ln.onclick=()=>learnGo(lslide+1)}
+  for(let j=0;j<3;j++)document.getElementById('ld'+j).className='sdot'+(j===i?'':' dim');
+}
+
+function pload(idx){
+  pactive=false;pround=idx;
+  const s=SC[idx];
+  document.getElementById('rlabel').textContent=`ROUND ${idx+1} OF ${SC.length}`;
+  document.getElementById('pstory').textContent=s.story;
+  const flip=Math.random()>.5;
+  displayFlipper[idx]=flip;
+  const choices=flip?[s.c[1],s.c[0]]:s.c;
+  document.getElementById('ca').textContent=choices[0].t;
+  document.getElementById('cb').textContent=choices[1].t;
+  ['ca','cb'].forEach(id=>{const b=document.getElementById(id);b.className='choice';b.disabled=false});
+  document.getElementById('pfb').style.display='none';
+  document.getElementById('pchoices').style.display='block';
+  const sv=document.getElementById('soul-svg');sv.classList.remove('bound');sv.classList.add('free');
+  document.getElementById('sface').setAttribute('d','M67 93 Q80 106 93 93');
+}
+
+function pick(btnIdx){
+  if(pactive)return;pactive=true;
+  const s=SC[pround];
+  const flip=displayFlipper[pround];
+  const choices=flip?[s.c[1],s.c[0]]:s.c;
+  const chosen=choices[btnIdx];
+  const isOk=chosen.ok;
+  ['ca','cb'].forEach((id,i)=>{
+    const b=document.getElementById(id);b.disabled=true;
+    b.className='choice '+(choices[i].ok?'ok':'bad');
+  });
+  const sv=document.getElementById('soul-svg');
+  if(isOk){pscore++;sv.classList.remove('bound');sv.classList.add('free');
+    document.getElementById('rd'+pround).className='rdot ok';
+  } else {
+    sv.classList.remove('free');sv.classList.add('bound');
+    document.getElementById('sface').setAttribute('d','M67 97 Q80 88 93 97');
+    document.getElementById('rd'+pround).className='rdot bad';
+  }
+  const fd=isOk?s.fb.ok:s.fb.bad;
+  const fb=document.getElementById('pfb');
+  document.getElementById('pfbt').textContent=fd.t;
+  document.getElementById('pfbp').textContent=fd.p;
+  fb.className='fb '+(isOk?'ok':'bad');
+  fb.style.display='block';
+  const pb=document.getElementById('pfbgo');
+  if(pround===SC.length-1){pb.textContent='Take the Quiz! ›';pb.onclick=()=>{go('quiz');qload(0)}}
+  else{pb.textContent='Next Round ›';pb.onclick=()=>pload(pround+1)}
+}
+
+function qload(i){
+  qactive=false;qround=i;const q=QZ[i];
+  document.getElementById('qlabel').textContent=`QUESTION ${i+1} OF ${QZ.length}`;
+  document.getElementById('qq').textContent=q.q;
+  for(let j=0;j<3;j++){const b=document.getElementById('qc'+j);
+    b.textContent=['A','B','C'][j]+') '+q.c[j];b.className='choice';b.disabled=false;b.style.display='block'}
+  document.getElementById('qfb').style.display='none';
+}
+
+function qpick(idx){
+  if(qactive)return;qactive=true;const q=QZ[qround];
+  const isOk=idx===q.ok;if(isOk)qscore++;
+  for(let i=0;i<3;i++){const b=document.getElementById('qc'+i);b.disabled=true;
+    b.className='choice '+(i===q.ok?'ok':(i===idx&&!isOk?'bad':''))}
+  const fb=document.getElementById('qfb');
+  document.getElementById('qfbt').textContent=isOk?'Correct! ✅':'Not quite... ❌';
+  document.getElementById('qfbp').textContent=q.exp;
+  fb.className='fb '+(isOk?'ok':'bad');fb.style.display='block';
+}
+
+function qnext(){
+  if(qround<QZ.length-1)qload(qround+1);else showResult();
+}
+
+function showResult(){
+  go('result');
+  const tot=pscore+qscore,max=SC.length+QZ.length,pct=tot/max;
+  document.getElementById('rscore').textContent=`Your score: ${tot} out of ${max}`;
+  const nc=pct>=.85?3:pct>=.55?2:1;
+  document.getElementById('rstars').textContent='★'.repeat(nc)+'☆'.repeat(3-nc);
+  let emoji,title,msg;
+  if(pct>=.85){emoji='🌟';title='Wise Soul!';msg='Wonderful! You truly understand Rajas and the path to inner freedom. Remember: act with full effort and love — then let go of the result. That is the Gita\'s secret to a joyful life!';
+    document.getElementById('rrays').setAttribute('opacity','1');document.getElementById('rface').setAttribute('d','M67 93 Q80 106 93 93');}
+  else if(pct>=.55){emoji='🪔';title='Good Effort!';msg='You are on the right path! Rajas can be tricky — desire and attachment sneak up on all of us. Keep practicing the Gita\'s wisdom and your soul will shine brighter each day!';
+    document.getElementById('rrays').setAttribute('opacity','0.6');document.getElementById('rface').setAttribute('d','M67 93 Q80 106 93 93');}
+  else{emoji='🌱';title='Keep Growing!';msg='Every great Gita student starts somewhere! Review the lessons, replay the rounds, and you will understand more each time. The journey of wisdom never ends!';
+    document.getElementById('rrays').setAttribute('opacity','0.15');document.getElementById('rface').setAttribute('d','M67 97 Q80 88 93 97');}
+  document.getElementById('rtop').textContent=emoji;
+  document.getElementById('rtitle').textContent=title;
+  document.getElementById('rmsg').textContent=msg;
+}
+
+function restart(){
+  pscore=0;qscore=0;pround=0;qround=0;pactive=false;qactive=false;
+  for(let i=0;i<4;i++)document.getElementById('rd'+i).className='rdot';
+  go('welcome');
+}
+</script>
